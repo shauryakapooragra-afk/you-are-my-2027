@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Are My 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Starry night + fireworks canvas -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="nebula-glow" aria-hidden="true"></div>
+
+  <main class="app-stage" aria-live="polite">
+    <!-- SECTION 1: Hero Cover -->
+    <section class="step is-active" id="step-hero" data-step="hero">
+      <p class="kicker">FOR MY SUNSHINE 🌻</p>
+      <h1 class="hero-title">
+        Happy New Year,<br />
+        <span class="gold-italic">Avikaa</span>
+      </h1>
+      <p class="hero-sub">
+        I wanted to be the first to wish you this year, because my 2027 starts with you.
+      </p>
+      <button type="button" class="gold-pill" data-next="note">
+        See how I'm wishing you <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SECTION 2: Personal Note -->
+    <section class="step" id="step-note" data-step="note" hidden>
+      <div class="note-box">
+        <p class="note-heading">A note for you</p>
+        <p class="note-text">
+          Avikaa, thank you for making 2026 so special. Just like Abhilash finding ways to make Sushmita smile, you're the one who brightens my every day. In 2027 I just want more of us — more smiles, more memories, and me right next to you.
+        </p>
+        <p class="note-sign">— Yours, making this on 31st Dec 💕</p>
+        <p class="note-ps">P.S. I sent three more wishes up with it, just for you</p>
+      </div>
+      <button type="button" class="gold-pill" data-next="wishes">
+        Read my wishes <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SECTION 3: 3 Interactive Firework Wishes -->
+    <section class="step" id="step-wishes" data-step="wishes" hidden>
+      <p class="kicker">TAP EACH ROCKET TO LAUNCH A WISH</p>
+      <h2 class="wish-reveal" id="wishReveal">
+        <span class="wish-muted">Pick a firework below ✨</span>
+      </h2>
+
+      <div class="rockets-cluster" id="rocketsCluster">
+        <button
+          type="button"
+          class="rocket-btn"
+          data-wish="Blessed with peace and love"
+          aria-label="Launch first wish rocket"
+        >
+          <svg class="rocket-svg" viewBox="0 0 64 130" aria-hidden="true">
+            <polygon points="32,4 16,34 48,34" fill="#f5d076" />
+            <rect x="20" y="34" width="24" height="58" rx="4" fill="#fff7e2" />
+            <path d="M20,46 L44,58 L44,70 L20,58 Z" fill="#c98e32" opacity="0.85" />
+            <path d="M20,72 L44,84 L44,92 L20,80 Z" fill="#c98e32" opacity="0.85" />
+            <rect x="30" y="92" width="4" height="34" rx="2" fill="#d4a356" />
+            <circle cx="32" cy="126" r="4" fill="#ffbe55" class="fuse-spark" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="rocket-btn rocket-center"
+          data-wish="Success in all you do"
+          aria-label="Launch second wish rocket"
+        >
+          <svg class="rocket-svg" viewBox="0 0 64 130" aria-hidden="true">
+            <polygon points="32,4 16,34 48,34" fill="#e9b85b" />
+            <rect x="20" y="34" width="24" height="58" rx="4" fill="#f6e9c9" />
+            <path d="M20,46 L44,58 L44,70 L20,58 Z" fill="#9b4dca" opacity="0.7" />
+            <path d="M20,72 L44,84 L44,92 L20,80 Z" fill="#c98e32" opacity="0.85" />
+            <rect x="30" y="92" width="4" height="34" rx="2" fill="#d4a356" />
+            <circle cx="32" cy="126" r="4" fill="#ffbe55" class="fuse-spark" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="rocket-btn"
+          data-wish="Joy in every little thing you do"
+          aria-label="Launch third wish rocket"
+        >
+          <svg class="rocket-svg" viewBox="0 0 64 130" aria-hidden="true">
+            <polygon points="32,4 16,34 48,34" fill="#f5d076" />
+            <rect x="20" y="34" width="24" height="58" rx="4" fill="#fff7e2" />
+            <path d="M20,46 L44,58 L44,70 L20,58 Z" fill="#c98e32" opacity="0.85" />
+            <path d="M20,72 L44,84 L44,92 L20,80 Z" fill="#c98e32" opacity="0.85" />
+            <rect x="30" y="92" width="4" height="34" rx="2" fill="#d4a356" />
+            <circle cx="32" cy="126" r="4" fill="#ffbe55" class="fuse-spark" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="wish-progress" id="wishProgress">0 of 3 wishes launched</p>
+
+      <button type="button" class="gold-pill" id="promisesBtn" data-next="promises" hidden>
+        My promises to you <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SECTION 4: Promise Cards -->
+    <section class="step" id="step-promises" data-step="promises" hidden>
+      <h2 class="section-title">
+        What I promise you <span class="gold-italic">in 2027</span>
+      </h2>
+
+      <div class="promise-card" id="promiseCard" role="button" tabindex="0" aria-label="Next promise card">
+        <span class="promise-heart" aria-hidden="true">♥</span>
+        <p class="promise-text" id="promiseText">Holding your hand, always</p>
+        <span class="promise-hint">tap card for next promise</span>
+      </div>
+
+      <div class="promise-dots" id="promiseDots" aria-hidden="true">
+        <span class="dot is-active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <button type="button" class="gold-pill" data-next="toast">
+        My toast to you <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SECTION 5: Champagne Toast -->
+    <section class="step step-toast" id="step-toast" data-step="toast" hidden>
+      <div class="toast-grid">
+        <div class="toast-copy">
+          <h2 class="toast-title">
+            My first toast of 2027<br />
+            <span class="gold-italic">is to you, Avikaa.</span>
+          </h2>
+          <p class="toast-sub">
+            And to every dream I have for us in 2027.
+          </p>
+          <button type="button" class="gold-pill" data-next="closing">
+            Continue <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="flutes-stage" aria-hidden="true">
+          <svg class="flutes-svg" viewBox="0 0 240 240">
+            <!-- Left flute -->
+            <g class="flute flute-left">
+              <path d="M68,42 L94,42 L89,112 C88,124 74,124 73,112 Z" fill="rgba(245, 208, 118, 0.25)" stroke="#f5d076" stroke-width="2" />
+              <path d="M71,68 L91,68 L88,110 C87,120 75,120 74,110 Z" fill="rgba(245, 208, 118, 0.65)" />
+              <line x1="81" y1="122" x2="81" y2="188" stroke="#f5d076" stroke-width="2.5" />
+              <ellipse cx="81" cy="190" rx="20" ry="5" fill="none" stroke="#f5d076" stroke-width="2.2" />
+            </g>
+            <!-- Right flute -->
+            <g class="flute flute-right">
+              <path d="M146,42 L172,42 L167,112 C166,124 152,124 151,112 Z" fill="rgba(245, 208, 118, 0.25)" stroke="#f5d076" stroke-width="2" />
+              <path d="M149,68 L169,68 L166,110 C165,120 153,120 152,110 Z" fill="rgba(245, 208, 118, 0.65)" />
+              <line x1="159" y1="122" x2="159" y2="188" stroke="#f5d076" stroke-width="2.5" />
+              <ellipse cx="159" cy="190" rx="20" ry="5" fill="none" stroke="#f5d076" stroke-width="2.2" />
+            </g>
+            <!-- Clink sparkle burst -->
+            <g class="clink-sparks" stroke="#fff3c4" stroke-width="2" stroke-linecap="round">
+              <line x1="120" y1="22" x2="120" y2="38" />
+              <line x1="100" y1="30" x2="110" y2="42" />
+              <line x1="140" y1="30" x2="130" y2="42" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Closing Dedication (Photo Section Removed) -->
+    <section class="step" id="step-closing" data-step="closing" hidden>
+      <p class="closing-lead">...and they all lead back to you.</p>
+      <h2 class="closing-main">You are my 2027.</h2>
+      <p class="closing-love gold-italic">You are my love.</p>
+      <p class="closing-sub">
+        Walking into 2027 by your side is the best thing on my list.<br />
+        Happy New Year to my sunshine 🌻 &amp; your family too!
+      </p>
+      <p class="closing-sign gold-italic">— Always yours 💕</p>
+      <button type="button" class="replay-link" id="replayBtn">
+        Replay from start ↺
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

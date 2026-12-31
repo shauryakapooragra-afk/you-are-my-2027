@@ -1,0 +1,486 @@
+:root {
+  --bg-top: #120826;
+  --bg-mid: #1f0e3d;
+  --bg-bottom: #2c124e;
+  --gold: #f5d076;
+  --gold-deep: #d9a043;
+  --cream: #f6e9c9;
+  --text-white: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.78);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-white);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+#skyCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nebula-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(162, 74, 219, 0.16), transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(245, 208, 118, 0.12), transparent 48%);
+}
+
+.app-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.step {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.step[hidden] {
+  display: none;
+}
+
+.step-toast {
+  width: min(860px, 100%);
+}
+
+.gold-italic {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.kicker {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 118, 0.82);
+  margin-bottom: 14px;
+}
+
+/* Section 1: Hero */
+.hero-title {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .gold-italic {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.hero-sub {
+  max-width: 480px;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--text-soft);
+  margin-bottom: 32px;
+}
+
+/* Gold Pill CTA */
+.gold-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fbe29c 0%, var(--gold) 50%, var(--gold-deep) 100%);
+  color: #1f0e33;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(245, 208, 118, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.gold-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 36px rgba(245, 208, 118, 0.4);
+  filter: brightness(1.05);
+}
+
+.gold-pill[hidden] {
+  display: none;
+}
+
+/* Section 2: Note */
+.note-box {
+  max-width: 560px;
+  margin-bottom: 30px;
+  padding: clamp(22px, 4vw, 34px);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 208, 118, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.note-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.note-text {
+  font-size: clamp(1rem, 1.7vw, 1.12rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 16px;
+}
+
+.note-sign {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.note-ps {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Section 3: Wishes Rockets */
+.wish-reveal {
+  min-height: 54px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.wish-muted {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.78em;
+}
+
+.rockets-cluster {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 28px);
+  margin-bottom: 18px;
+}
+
+.rocket-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.rocket-btn:hover:not(.is-launched) {
+  transform: translateY(-10px) scale(1.06);
+}
+
+.rocket-center {
+  transform: translateY(-12px);
+}
+
+.rocket-center:hover:not(.is-launched) {
+  transform: translateY(-22px) scale(1.06);
+}
+
+.rocket-btn.is-launched {
+  transform: translateY(-240px) scale(0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rocket-svg {
+  width: clamp(58px, 10vw, 76px);
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.fuse-spark {
+  animation: sparkBlink 0.7s ease-in-out infinite alternate;
+}
+
+.wish-progress {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 24px;
+}
+
+/* Section 4: Promise Cards */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.section-title .gold-italic {
+  font-size: 1.12em;
+}
+
+.promise-card {
+  width: min(380px, 88vw);
+  padding: 36px 28px 26px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fffaf0 0%, var(--cream) 100%);
+  color: #261438;
+  box-shadow: 0 22px 50px rgba(8, 3, 18, 0.55);
+  cursor: pointer;
+  margin-bottom: 18px;
+  transition: transform 0.25s ease;
+  user-select: none;
+}
+
+.promise-card:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.promise-heart {
+  display: inline-block;
+  font-size: 1.35rem;
+  color: #b8294a;
+  margin-bottom: 12px;
+}
+
+.promise-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.promise-hint {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(38, 20, 56, 0.5);
+}
+
+.promise-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.dot.is-active {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+/* Section 5: Champagne Toast */
+.toast-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  width: 100%;
+}
+
+.toast-copy {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.toast-title {
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.toast-title .gold-italic {
+  font-size: 1.14em;
+}
+
+.toast-sub {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+.flutes-svg {
+  width: min(240px, 60vw);
+  height: auto;
+  filter: drop-shadow(0 12px 26px rgba(245, 208, 118, 0.22));
+}
+
+.flute-left {
+  transform-origin: 81px 190px;
+  animation: clinkLeft 2.8s ease-in-out infinite;
+}
+
+.flute-right {
+  transform-origin: 159px 190px;
+  animation: clinkRight 2.8s ease-in-out infinite;
+}
+
+.clink-sparks {
+  transform-origin: 120px 35px;
+  animation: clinkSpark 2.8s ease-in-out infinite;
+}
+
+/* Section 6: Closing */
+.closing-lead {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+
+.closing-main {
+  font-size: clamp(2.4rem, 5.8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 6px;
+}
+
+.closing-love {
+  font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+  margin-bottom: 20px;
+}
+
+.closing-sub {
+  max-width: 480px;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 22px;
+}
+
+.closing-sign {
+  font-size: 1.45rem;
+  margin-bottom: 28px;
+}
+
+.replay-link {
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 208, 118, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.replay-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Animations */
+@keyframes sparkBlink {
+  from {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes clinkLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45%,
+  55% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes clinkRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45%,
+  55% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes clinkSpark {
+  0%,
+  38%,
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  48%,
+  55% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 720px) {
+  .toast-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .toast-copy {
+    align-items: center;
+    text-align: center;
+  }
+}
